@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A simple quick note application. Save and view your notes.">
+    <title>Quick Notes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="/" aria-label="Quick Notes home">
+                <span class="brand-icon">✎</span>
+                <span>Quick Notes</span>
+            </a>
+            <span class="topbar-label">YOUR PERSONAL SPACE</span>
+        </header>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">CAPTURE THE MOMENT</p>
+                <h1>Your thoughts,<br><span>all in one place.</span></h1>
+                <p class="intro">A clean, simple space to save ideas, reminders, and everything worth remembering.</p>
+            </div>
+            <div class="hero-mark" aria-hidden="true">✧</div>
+        </section>
+
+        <section class="content-grid">
+            <section class="composer panel" aria-labelledby="compose-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">NEW ENTRY</p>
+                        <h2 id="compose-title">Write a note</h2>
+                    </div>
+                    <span class="heading-icon">＋</span>
+                </div>
+                <label class="sr-only" for="note-input">Your note</label>
+                <textarea id="note-input" rows="7" maxlength="5000"
+                    placeholder="What's on your mind? Start typing here..."></textarea>
+                <div class="composer-footer">
+                    <span id="char-count">0 / 5000</span>
+                    <button id="save-button" type="button">
+                        <span>Save note</span><span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+                <p id="message" class="message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="notes-area" aria-labelledby="notes-title">
+                <div class="notes-heading">
+                    <div>
+                        <p class="eyebrow">YOUR COLLECTION</p>
+                        <h2 id="notes-title">Saved notes <span id="note-count" class="count">0</span></h2>
+                    </div>
+                    <span class="sort-label">NEWEST FIRST ↓</span>
+                </div>
+                <div id="notes-list" class="notes-list">
+                    <div class="loading panel">Loading your notes...</div>
+                </div>
+            </section>
+        </section>
+
+        <footer>
+            <span>Quick Notes</span>
+            <span>Small thoughts. Safely saved.</span>
+        </footer>
+    </main>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
